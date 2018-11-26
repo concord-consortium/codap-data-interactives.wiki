@@ -1,5 +1,5 @@
 # Welcome to the CODAP plugins wiki!
-In this wiki. we will explain about the various CODAP plugins contained in here, with specific help about their design, installation, and stuff like that.
+In this wiki. we will explain about some CODAP plugins contained in the **Data Science Worlds** folder, with specific help about their design, installation, and stuff like that.
 
 ***
 
