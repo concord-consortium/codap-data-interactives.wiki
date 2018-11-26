@@ -25,6 +25,6 @@ In this wiki. we will explain about some CODAP plugins contained in the **Data S
 * [arbor](arbor) &mdash; a tool for making diagnostic or regression trees by hand
 * [geiger](geiger) &mdash; find the radioactive speck!
 * [timer](timer) &mdash; collect data from a timer
-* [journal/univ](journal/univ) &mdash; reboot of the nature-of-science project using CODAP
+* [journal\/univ](journal\/univ) &mdash; reboot of the nature-of-science project using CODAP
 
 
