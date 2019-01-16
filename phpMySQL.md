@@ -28,10 +28,10 @@ Let's see how to use the Fetch API. Here are two routines from `acs.DBconnect.js
         }
 
         //  here is where the JS tells the PHP which server we're on.
-        theBody.append("whence", fish.whence);      
+        theBody.append("whence", acs.whence);      
 
         let theRequest = new Request(
-            fish.constants.kBaseURL[fish.whence],
+            acs.constants.kBaseURL[acs.whence],
             {method: 'POST', body: theBody, headers: new Headers()}
         );
 
