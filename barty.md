@@ -36,6 +36,44 @@ Of course, Tim prefers that we not give students these questions but let them co
 * `php/establishCredentials.php`: refers to the publicly-inaccessible credentials file that contains mySQL passwords. requires that `whence` be set properly.
 * `sql/barty entire 2015.sql`: A huge (533 MB) SQL file containing all of the data for 2015. 
 
-### SQL tables
-* `hours` : The large, 10M record file, one for each hour between each pair of stations
-* `stations` : One record per station (total 50). Not used, I think, as all of the data are in `barty.stations`.
+### SQL table
+* `hours` : The large, 40M record file, one for each hour between each pair of stations
+
+## Setting up the SQL database
+The database is huge, so needs special care. How huge? For every hour, we have the number of riders between every pair of two stations. There are about 50 stations, so there are 2500 pairs. Multiply by 20 hours in a day and you get 50,000 records per day. Times 400 days and you get 20,000,000 records per year. Because many of these cells are blank (and we overestimated) the actual number is more like 10,000,000 records. As a CSV, this amounts to about 260 MB per year; 40 MB zipped. So four years is 160 MB zipped, 1 GB unzipped. 
+
+First, there is a folder on Google Drive here: https://drive.google.com/drive/u/0/folders/1oHRtK0AwT1V-QplmBc9EF0tpn9TNNN3-
+
+In February 2019, it contains:
+* A zip with four csv files, one for each year from 2015 to 2018.
+* a .sql file that, when run, deletes the existing `hours` table and recreates it, empty (but with the correct structure).
+
+Here is that .sql file:
+```
+DROP TABLE IF EXISTS `hours`;
+
+CREATE TABLE `hours` (
+  `date` date DEFAULT NULL,
+  `hour` int(11) unsigned DEFAULT NULL,
+  `origin` varchar(4) DEFAULT NULL,
+  `destination` varchar(4) DEFAULT NULL,
+  `riders` int(11) unsigned DEFAULT NULL,
+  `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`id`),
+  KEY `date` (`date`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+
+In future years, you should be able to download a new annual file from BART, here: http://64.111.127.166/origin-destination/
+
+To orient you (and to make it so you don't have to open one of these files), the .csv for 2018 starts like this:
+```
+2018-01-01,0,12TH,12TH,3
+2018-01-01,0,12TH,16TH,1
+2018-01-01,0,12TH,BAYF,1
+2018-01-01,0,12TH,CAST,3
+2018-01-01,0,12TH,CIVC,2
+```
+Notice that there are no column headers in the first row. The table set-up sql is such that the variables ar ein the right order, although the auto-increment index `id` is not to be imported. 
+
+The order, then, for each line, is: `date`, `hour`, `origin`, `destination`, `riders`. Looking at the last mine, that means that between midnight and 12:59 AM on new year's morning, two people got off at Civic Center, having gotten on at 12th Street Oakland. 
