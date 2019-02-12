@@ -42,7 +42,7 @@ Of course, Tim prefers that we not give students these questions but let them co
 ## Setting up the SQL database
 The database is huge, so needs special care. How huge? For every hour, we have the number of riders between every pair of two stations. There are about 50 stations, so there are 2500 pairs. Multiply by 20 hours in a day and you get 50,000 records per day. Times 400 days and you get 20,000,000 records per year. Because many of these cells are blank (and we overestimated) the actual number is more like 10,000,000 records. As a CSV, this amounts to about 260 MB per year; 40 MB zipped. So four years is 160 MB zipped, 1 GB unzipped. 
 
-First, there is a folder on Google Drive here: https://drive.google.com/drive/u/0/folders/1oHRtK0AwT1V-QplmBc9EF0tpn9TNNN3-
+You will need files stored in a [folder on Google Drive](https://drive.google.com/drive/u/0/folders/1oHRtK0AwT1V-QplmBc9EF0tpn9TNNN3-).
 
 In February 2019, it contains:
 * A zip with four csv files, one for each year from 2015 to 2018.
@@ -64,8 +64,6 @@ CREATE TABLE `hours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
 
-In future years, you should be able to download a new annual file from BART, here: http://64.111.127.166/origin-destination/
-
 To orient you (and to make it so you don't have to open one of these files), the .csv for 2018 starts like this:
 ```
 2018-01-01,0,12TH,12TH,3
@@ -74,11 +72,13 @@ To orient you (and to make it so you don't have to open one of these files), the
 2018-01-01,0,12TH,CAST,3
 2018-01-01,0,12TH,CIVC,2
 ```
-Notice that there are no column headers in the first row. The table set-up sql is such that the variables ar ein the right order, although the auto-increment index `id` is not to be imported. 
+Notice that there are no column headers in the first row. The table set-up in SQL is such that the variables are in the right order (although the auto-increment index `id` is not to be imported). 
 
-The order, then, for each line, is: `date`, `hour`, `origin`, `destination`, `riders`. Looking at the last mine, that means that between midnight and 12:59 AM on new year's morning, two people got off at Civic Center, having gotten on at 12th Street Oakland. 
+The order, then, for each line, is: `date`, `hour`, `origin`, `destination`, `riders`. Looking at the last line, that means that between midnight and 12:59 AM on new year's morning, two people got off at Civic Center, having gotten on at 12th Street Oakland. 
 
 ## What do you actually do?
 * Download and run `barty-table-defs.sql`.
 * Download and unzip `barty-hourly-2015to2018.zip`. You will get four .csv files.
 * `IMPORT` each .csv into the now-extant `hours` table; if you use **Sequel Pro**, you will have a chance to make sure the fields in the csv correspond correctly to the ones in the SQL. 
+
+In future years, you should be able to download a [new annual file from BART](http://64.111.127.166/origin-destination/). Then (in January 2022, say) you would ned only download the new file and `IMPORT` it.
