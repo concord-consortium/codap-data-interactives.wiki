@@ -77,3 +77,8 @@ To orient you (and to make it so you don't have to open one of these files), the
 Notice that there are no column headers in the first row. The table set-up sql is such that the variables ar ein the right order, although the auto-increment index `id` is not to be imported. 
 
 The order, then, for each line, is: `date`, `hour`, `origin`, `destination`, `riders`. Looking at the last mine, that means that between midnight and 12:59 AM on new year's morning, two people got off at Civic Center, having gotten on at 12th Street Oakland. 
+
+## What do you actually do?
+* Download and run `barty-table-defs.sql`.
+* Download and unzip `barty-hourly-2015to2018.zip`. You will get four .csv files.
+* `IMPORT` each .csv into the now-extant `hours` table; if you use **Sequel Pro**, you will have a chance to make sure the fields in the csv correspond correctly to the ones in the SQL. 
